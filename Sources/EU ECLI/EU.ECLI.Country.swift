@@ -1,6 +1,7 @@
+public import EU
 public import ISO_3166
 
-extension ECLI {
+extension EU.ECLI {
 
     public enum Country: Sendable, Hashable {
 
@@ -8,15 +9,15 @@ extension ECLI {
 
         case exceptional(ISO.`3166`.Exceptional)
 
-        case organisation(ECLI.Organisation)
+        case organisation(EU.ECLI.Organisation)
     }
 }
 
-extension ECLI.Country {
+extension EU.ECLI.Country {
 
-    public init(_ code: some StringProtocol) throws(ECLI.Country.Error) {
+    public init(_ code: some StringProtocol) throws(EU.ECLI.Country.Error) {
         let text = String(code)
-        guard text.utf8.allSatisfy(ECLI.isLatinLetter) else {
+        guard text.utf8.allSatisfy(EU.ECLI.isLatinLetter) else {
             throw .invalidCharacter(text)
         }
         guard text.utf8.count == 2 else {
@@ -39,10 +40,10 @@ extension ECLI.Country {
                 self = .exceptional(exceptional)
 
             case .subdivision:
-                self = .organisation(ECLI.Organisation(unchecked: upper))
+                self = .organisation(EU.ECLI.Organisation(unchecked: upper))
             }
         } catch {
-            self = .organisation(ECLI.Organisation(unchecked: upper))
+            self = .organisation(EU.ECLI.Organisation(unchecked: upper))
         }
     }
 
@@ -59,12 +60,12 @@ extension ECLI.Country {
         }
     }
 
-    public static let europeanUnion = ECLI.Country.exceptional(.eu)
+    public static let europeanUnion = EU.ECLI.Country.exceptional(.eu)
 
     private static let greece = "EL"
 }
 
-extension ECLI.Country: CustomStringConvertible {
+extension EU.ECLI.Country: CustomStringConvertible {
 
     public var description: String { code }
 }

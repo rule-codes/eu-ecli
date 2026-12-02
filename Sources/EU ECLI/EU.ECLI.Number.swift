@@ -1,12 +1,13 @@
-extension ECLI {
+public import EU
+extension EU.ECLI {
 
     public struct Number: Sendable, Hashable {
 
         public let code: String
 
-        public init(_ code: some StringProtocol) throws(ECLI.Number.Error) {
+        public init(_ code: some StringProtocol) throws(EU.ECLI.Number.Error) {
             let text = String(code)
-            guard text.utf8.allSatisfy({ ECLI.isLatinAlphanumeric($0) || $0 == UInt8(ascii: ".") }) else {
+            guard text.utf8.allSatisfy({ EU.ECLI.isLatinAlphanumeric($0) || $0 == UInt8(ascii: ".") }) else {
                 throw .invalidCharacter(text)
             }
             guard (1...25).contains(text.utf8.count) else {
@@ -17,7 +18,7 @@ extension ECLI {
     }
 }
 
-extension ECLI.Number: CustomStringConvertible {
+extension EU.ECLI.Number: CustomStringConvertible {
 
     public var description: String { code }
 }

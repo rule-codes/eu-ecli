@@ -1,4 +1,5 @@
-extension ECLI.Country {
+public import EU
+extension EU.ECLI.Court {
 
     public enum Error: Swift::Error, Sendable, Equatable {
 
@@ -6,6 +7,6 @@ extension ECLI.Country {
 
         case invalidCharacter(String)
 
-        case notTheStyleGuideCode(String, styleGuide: String)
+        case startsWithDigit(String)
     }
 }

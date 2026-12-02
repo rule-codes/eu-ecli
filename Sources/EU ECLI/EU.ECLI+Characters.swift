@@ -1,4 +1,5 @@
-extension ECLI {
+public import EU
+extension EU.ECLI {
 
     internal static func isLatinLetter(_ byte: UInt8) -> Bool {
         (UInt8(ascii: "A")...UInt8(ascii: "Z")).contains(byte) || (UInt8(ascii: "a")...UInt8(ascii: "z")).contains(byte)

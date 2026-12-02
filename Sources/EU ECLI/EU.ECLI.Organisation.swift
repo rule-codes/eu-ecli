@@ -1,4 +1,5 @@
-extension ECLI {
+public import EU
+extension EU.ECLI {
 
     public struct Organisation: Sendable, Hashable {
 
@@ -10,7 +11,7 @@ extension ECLI {
     }
 }
 
-extension ECLI.Organisation: CustomStringConvertible {
+extension EU.ECLI.Organisation: CustomStringConvertible {
 
     public var description: String { code }
 }

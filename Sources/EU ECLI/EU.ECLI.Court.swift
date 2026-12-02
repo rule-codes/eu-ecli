@@ -1,18 +1,19 @@
-extension ECLI {
+public import EU
+extension EU.ECLI {
 
     public struct Court: Sendable, Hashable {
 
         public let code: String
 
-        public init(_ code: some StringProtocol) throws(ECLI.Court.Error) {
+        public init(_ code: some StringProtocol) throws(EU.ECLI.Court.Error) {
             let text = String(code)
-            guard text.utf8.allSatisfy(ECLI.isLatinAlphanumeric) else {
+            guard text.utf8.allSatisfy(EU.ECLI.isLatinAlphanumeric) else {
                 throw .invalidCharacter(text)
             }
             guard (1...7).contains(text.utf8.count) else {
                 throw .invalidLength(text.utf8.count)
             }
-            guard let first = text.utf8.first, ECLI.isLatinLetter(first) else {
+            guard let first = text.utf8.first, EU.ECLI.isLatinLetter(first) else {
                 throw .startsWithDigit(text)
             }
             self.code = text.uppercased()
@@ -24,14 +25,14 @@ extension ECLI {
     }
 }
 
-extension ECLI.Court {
+extension EU.ECLI.Court {
 
-    public static let unlisted = ECLI.Court(unchecked: "XX")
+    public static let unlisted = EU.ECLI.Court(unchecked: "XX")
 
     public var isUnlisted: Bool { self == .unlisted }
 }
 
-extension ECLI.Court: CustomStringConvertible {
+extension EU.ECLI.Court: CustomStringConvertible {
 
     public var description: String { code }
 }

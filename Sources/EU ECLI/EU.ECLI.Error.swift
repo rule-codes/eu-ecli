@@ -1,0 +1,20 @@
+public import EU
+extension EU.ECLI {
+
+    public enum Error: Swift::Error, Sendable, Equatable {
+
+        case componentCount(Int)
+
+        case scheme(String)
+
+        case uppercaseInSlashSyntax(String)
+
+        case country(EU.ECLI.Country.Error)
+
+        case court(EU.ECLI.Court.Error)
+
+        case date(EU.ECLI.Date.Error)
+
+        case number(EU.ECLI.Number.Error)
+    }
+}

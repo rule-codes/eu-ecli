@@ -1,11 +1,10 @@
-extension ECLI.Court {
+public import EU
+extension EU.ECLI.Number {
 
     public enum Error: Swift::Error, Sendable, Equatable {
 
         case invalidLength(Int)
 
         case invalidCharacter(String)
-
-        case startsWithDigit(String)
     }
 }

@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "EU ECLI", targets: ["EU ECLI"])
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/eu", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-3166", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
     ],
@@ -22,6 +23,7 @@ let package = Package(
         .target(
             name: "EU ECLI",
             dependencies: [
+                .product(name: "EU", package: "eu"),
                 .product(name: "ISO 3166", package: "iso-3166"),
                 .product(name: "ISO 8601", package: "iso-8601"),
             ]
@@ -29,7 +31,9 @@ let package = Package(
         .testTarget(
             name: "EU ECLI Tests",
             dependencies: [
-                .target(name: "EU ECLI")
+                .product(name: "ISO 8601", package: "iso-8601"),
+                .product(name: "ISO 3166", package: "iso-3166"),
+                .target(name: "EU ECLI"),
             ]
         ),
     ],
