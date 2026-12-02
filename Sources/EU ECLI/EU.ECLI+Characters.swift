@@ -1,4 +1,4 @@
-public import EU
+internal import EU
 extension EU.ECLI {
 
     internal static func isLatinLetter(_ byte: UInt8) -> Bool {
