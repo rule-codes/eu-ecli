@@ -1,7 +1,7 @@
 public import EU
 extension EU.ECLI.Court {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case invalidLength(Int)
 

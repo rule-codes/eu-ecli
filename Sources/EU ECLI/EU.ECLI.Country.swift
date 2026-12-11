@@ -3,7 +3,7 @@ public import ISO_3166
 
 extension EU.ECLI {
 
-    public enum Country: Sendable, Hashable {
+    @frozen public enum Country: Sendable, Hashable {
 
         case country(ISO.`3166`.Alpha2)
 
