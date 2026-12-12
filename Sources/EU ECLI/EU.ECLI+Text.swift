@@ -56,11 +56,31 @@ extension EU.ECLI {
 extension EU.ECLI {
 
     public var colonSyntax: String {
-        ["ECLI", country.code, court.code, dateText, number.code].joined(separator: ":")
+        syntax(scheme: "ECLI", separator: ":", lower: false)
     }
 
     public var slashSyntax: String {
-        ["ecli", country.code, court.code, dateText, number.code].joined(separator: "/").lowercased()
+        syntax(scheme: "ecli", separator: "/", lower: true)
+    }
+
+    private func syntax(scheme: String, separator: Character, lower: Bool) -> String {
+        let country = country.code
+        let court = court.code
+        let date = dateText
+        let number = number.code
+        var text = ""
+        text.reserveCapacity(
+            scheme.utf8.count + 4 + country.utf8.count + court.utf8.count + date.utf8.count + number.utf8.count
+        )
+        text.append(scheme)
+        for part in [country, court, date, number] {
+            text.append(separator)
+            for byte in part.utf8 {
+                let folded = lower && (UInt8(ascii: "A")...UInt8(ascii: "Z")).contains(byte)
+                text.unicodeScalars.append(Unicode.Scalar(folded ? byte + 32 : byte))
+            }
+        }
+        return text
     }
 
     private var dateText: String {
