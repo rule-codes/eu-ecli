@@ -80,6 +80,17 @@ extension `EU.ECLI Tests`.Test.Unit {
     }
 
     @Test
+    func `each component prints as its code`() throws {
+        let ruling = try EU.ECLI("ecli:el:cos:2015:0402a1")
+        #expect("\(ruling.country) \(ruling.court) \(ruling.number)" == "EL COS 0402A1")
+        guard case .organisation(let organisation) = try EU.ECLI.Country("ce") else {
+            Issue.record("CE is an organisation")
+            return
+        }
+        #expect("\(organisation)" == "CE")
+    }
+
+    @Test
     func `an EU.ECLI is built from its components`() throws {
         let ruling = try EU.ECLI(
             country: .country(.nl),
