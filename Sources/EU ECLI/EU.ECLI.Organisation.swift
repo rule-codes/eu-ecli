@@ -1,7 +1,7 @@
 public import EU
 extension EU.ECLI {
 
-    @frozen public struct Organisation: Sendable, Hashable {
+    @frozen public struct Organisation: Hashable {
 
         public let code: String
 

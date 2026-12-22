@@ -2,7 +2,7 @@ public import EU
 public import ISO_8601
 
 extension EU {
-    @frozen public struct ECLI: Sendable, Hashable {
+    @frozen public struct ECLI: Hashable {
 
         public let country: EU.ECLI.Country
 

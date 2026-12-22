@@ -1,7 +1,7 @@
 public import EU
 extension EU.ECLI {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case componentCount(Int)
 
@@ -18,3 +18,5 @@ extension EU.ECLI {
         case number(EU.ECLI.Number.Error)
     }
 }
+
+extension EU.ECLI.Error: Swift.Hashable {}

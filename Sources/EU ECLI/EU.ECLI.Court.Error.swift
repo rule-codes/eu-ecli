@@ -1,7 +1,7 @@
 public import EU
 extension EU.ECLI.Court {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case invalidLength(Int)
 
@@ -10,3 +10,5 @@ extension EU.ECLI.Court {
         case startsWithDigit(String)
     }
 }
+
+extension EU.ECLI.Court.Error: Swift.Hashable {}
