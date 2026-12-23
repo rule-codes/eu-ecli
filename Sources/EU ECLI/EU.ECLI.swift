@@ -1,5 +1,5 @@
 public import EU
-public import ISO_8601
+public import ISO_8601_1
 
 extension EU {
     @frozen public struct ECLI: Hashable {
@@ -8,14 +8,14 @@ extension EU {
 
         public let court: EU.ECLI.Court
 
-        public let date: ISO.`8601`.CalendarDate.Reduced
+        public let date: ISO.`8601`.`1`.CalendarDate.Reduced
 
         public let number: EU.ECLI.Number
 
         public init(
             country: EU.ECLI.Country,
             court: EU.ECLI.Court,
-            date: ISO.`8601`.CalendarDate.Reduced,
+            date: ISO.`8601`.`1`.CalendarDate.Reduced,
             number: EU.ECLI.Number
         ) throws(EU.ECLI.Error) {
             guard date.precision != .month else {

@@ -1,13 +1,14 @@
 public import EU
-public import ISO_3166
+public import ISO_3166_1
+import ISO_3166_2
 
 extension EU.ECLI {
 
     @frozen public enum Country: Hashable {
 
-        case country(ISO.`3166`.Alpha2)
+        case country(ISO.`3166`.`1`.Alpha2)
 
-        case exceptional(ISO.`3166`.Exceptional)
+        case exceptional(ISO.`3166`.`1`.Exceptional)
 
         case organisation(EU.ECLI.Organisation)
     }
@@ -31,8 +32,8 @@ extension EU.ECLI.Country {
         if upper == "GR" {
             throw .notTheStyleGuideCode(upper, styleGuide: Self.greece)
         }
-        do throws(ISO.`3166`.Territory.Error) {
-            switch try ISO.`3166`.Territory(upper) {
+        do throws(ISO.`3166`.`2`.Territory.Error) {
+            switch try ISO.`3166`.`2`.Territory(upper) {
             case .country(let alpha2):
                 self = .country(alpha2)
 

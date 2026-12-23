@@ -1,6 +1,6 @@
 import EU_ECLI
-import ISO_3166
-import ISO_8601
+import ISO_3166_1
+import ISO_8601_1
 import Testing
 
 enum `EU.ECLI Tests` {}
@@ -57,7 +57,7 @@ extension `EU.ECLI Tests`.Test.Unit {
     func `the fourth component may be the exact date of the decision`() throws {
         let ruling = try EU.ECLI("ECLI:NL:HR:20260310:123")
         #expect(ruling.date.precision == .day)
-        #expect(ruling.date.date == (try ISO.`8601`.CalendarDate(year: 2026, month: 3, day: 10)))
+        #expect(ruling.date.date == (try ISO.`8601`.`1`.CalendarDate(year: 2026, month: 3, day: 10)))
         #expect(ruling.year == 2026)
         #expect(ruling.description == "ECLI:NL:HR:20260310:123")
         #expect(ruling != (try EU.ECLI("ECLI:NL:HR:2026:123")))
@@ -95,7 +95,7 @@ extension `EU.ECLI Tests`.Test.Unit {
         let ruling = try EU.ECLI(
             country: .country(.nl),
             court: EU.ECLI.Court("RBAMS"),
-            date: ISO.`8601`.CalendarDate.Reduced(year: 2026),
+            date: ISO.`8601`.`1`.CalendarDate.Reduced(year: 2026),
             number: EU.ECLI.Number("1234")
         )
         #expect(ruling.description == "ECLI:NL:RBAMS:2026:1234")
@@ -155,7 +155,7 @@ extension `EU.ECLI Tests`.Test.`Edge Case` {
             try EU.ECLI(
                 country: .country(.nl),
                 court: EU.ECLI.Court("HR"),
-                date: ISO.`8601`.CalendarDate.Reduced(year: 2026, month: 3),
+                date: ISO.`8601`.`1`.CalendarDate.Reduced(year: 2026, month: 3),
                 number: EU.ECLI.Number("1")
             )
         }

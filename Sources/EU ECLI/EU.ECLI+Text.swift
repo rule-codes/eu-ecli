@@ -1,5 +1,5 @@
 public import EU
-import ISO_8601
+import ISO_8601_1
 
 extension EU.ECLI {
 
@@ -38,16 +38,16 @@ extension EU.ECLI {
         try self.init(country: country, court: court, date: date, number: number)
     }
 
-    private static func date(_ text: Substring) throws(EU.ECLI.Error) -> ISO.`8601`.CalendarDate.Reduced {
+    private static func date(_ text: Substring) throws(EU.ECLI.Error) -> ISO.`8601`.`1`.CalendarDate.Reduced {
         if text.utf8.count == 4, text.utf8.allSatisfy(EU.ECLI.isDigit), let year = Int(text) {
-            do throws(ISO.`8601`.CalendarDate.Error) {
-                return try ISO.`8601`.CalendarDate.Reduced(year: year)
+            do throws(ISO.`8601`.`1`.CalendarDate.Error) {
+                return try ISO.`8601`.`1`.CalendarDate.Reduced(year: year)
             } catch {
                 throw .date(.invalid(String(text)))
             }
         }
-        if let day = ISO.`8601`.CalendarDate(basic: text) {
-            return ISO.`8601`.CalendarDate.Reduced(day)
+        if let day = ISO.`8601`.`1`.CalendarDate(basic: text) {
+            return ISO.`8601`.`1`.CalendarDate.Reduced(day)
         }
         throw .date(.invalid(String(text)))
     }
