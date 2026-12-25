@@ -1,3 +1,4 @@
+import ASCII
 public import EU
 public import ISO_3166_1
 import ISO_3166_2
@@ -18,7 +19,7 @@ extension EU.ECLI.Country {
 
     public init(_ code: some StringProtocol) throws(EU.ECLI.Country.Error) {
         let text = String(code)
-        guard text.utf8.allSatisfy(EU.ECLI.isLatinLetter) else {
+        guard text.utf8.allSatisfy(ASCII.Classification.isLetter) else {
             throw .invalidCharacter(text)
         }
         guard text.utf8.count == 2 else {

@@ -1,3 +1,4 @@
+import ASCII
 public import EU
 import ISO_8601_1
 
@@ -10,7 +11,7 @@ extension EU.ECLI {
         guard parts.count == 5 else {
             throw .componentCount(parts.count)
         }
-        if slashed, string.utf8.contains(where: { (UInt8(ascii: "A")...UInt8(ascii: "Z")).contains($0) }) {
+        if slashed, string.utf8.contains(where: ASCII.Classification.isUppercase) {
             throw .uppercaseInSlashSyntax(string)
         }
         guard parts[0].uppercased() == "ECLI" else {
@@ -39,7 +40,7 @@ extension EU.ECLI {
     }
 
     private static func date(_ text: Substring) throws(EU.ECLI.Error) -> ISO.`8601`.`1`.CalendarDate.Reduced {
-        if text.utf8.count == 4, text.utf8.allSatisfy(EU.ECLI.isDigit), let year = Int(text) {
+        if text.utf8.count == 4, text.utf8.allSatisfy(ASCII.Classification.isDigit), let year = Int(text) {
             do throws(ISO.`8601`.`1`.CalendarDate.Error) {
                 return try ISO.`8601`.`1`.CalendarDate.Reduced(year: year)
             } catch {

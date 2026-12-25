@@ -1,3 +1,4 @@
+import ASCII
 public import EU
 extension EU.ECLI {
 
@@ -7,13 +8,13 @@ extension EU.ECLI {
 
         public init(_ code: some StringProtocol) throws(EU.ECLI.Court.Error) {
             let text = String(code)
-            guard text.utf8.allSatisfy(EU.ECLI.isLatinAlphanumeric) else {
+            guard text.utf8.allSatisfy(ASCII.Classification.isAlphanumeric) else {
                 throw .invalidCharacter(text)
             }
             guard (1...7).contains(text.utf8.count) else {
                 throw .invalidLength(text.utf8.count)
             }
-            guard let first = text.utf8.first, EU.ECLI.isLatinLetter(first) else {
+            guard let first = text.utf8.first, ASCII.Classification.isLetter(first) else {
                 throw .startsWithDigit(text)
             }
             self.code = text.uppercased()

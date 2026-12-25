@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "EU ECLI", targets: ["EU ECLI"])
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/ascii", branch: "main"),
         .package(url: "https://github.com/rule-codes/eu-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-3166-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-3166-2", branch: "main"),
@@ -24,6 +25,7 @@ let package = Package(
         .target(
             name: "EU ECLI",
             dependencies: [
+                .product(name: "ASCII", package: "ascii"),
                 .product(name: "EU", package: "eu-publications"),
                 .product(name: "ISO 3166-1", package: "iso-3166-1"),
                 .product(name: "ISO 3166-2", package: "iso-3166-2"),
