@@ -47,6 +47,17 @@ extension `EU.ECLI Tests`.Test.Unit {
     }
 
     @Test
+    func `the slash syntax lowers each letter and leaves digits and dots as they are`() throws {
+        let ruling = try EU.ECLI("ECLI:NL:AZ09:2026:ABCXYZ.0189")
+        #expect(ruling.slashSyntax == "ecli/nl/az09/2026/abcxyz.0189")
+    }
+
+    @Test(arguments: ["0000", "9999"])
+    func `each year of four digits is a date`(year: String) throws {
+        #expect(try EU.ECLI("ECLI:NL:HR:\(year):1").description == "ECLI:NL:HR:\(year):1")
+    }
+
+    @Test
     func `capitalisation makes no difference in meaning and prints in capitals`() throws {
         let ruling = try EU.ECLI("ecli:nl:hr:2026:12a")
         #expect(ruling == (try EU.ECLI("ECLI:NL:HR:2026:12A")))

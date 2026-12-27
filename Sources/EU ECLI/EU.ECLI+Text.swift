@@ -40,12 +40,8 @@ extension EU.ECLI {
     }
 
     private static func date(_ text: Substring) throws(EU.ECLI.Error) -> ISO.`8601`.`1`.CalendarDate.Reduced {
-        if text.utf8.count == 4, text.utf8.allSatisfy(ASCII.Classification.isDigit), let year = Int(text) {
-            do throws(ISO.`8601`.`1`.CalendarDate.Error) {
-                return try ISO.`8601`.`1`.CalendarDate.Reduced(year: year)
-            } catch {
-                throw .date(.invalid(String(text)))
-            }
+        if text.utf8.count == 4, let year = ISO.`8601`.`1`.CalendarDate.Reduced(extended: text) {
+            return year
         }
         if let day = ISO.`8601`.`1`.CalendarDate(basic: text) {
             return ISO.`8601`.`1`.CalendarDate.Reduced(day)
@@ -77,8 +73,8 @@ extension EU.ECLI {
         for part in [country, court, date, number] {
             text.append(separator)
             for byte in part.utf8 {
-                let folded = lower && (UInt8(ascii: "A")...UInt8(ascii: "Z")).contains(byte)
-                text.unicodeScalars.append(Unicode.Scalar(folded ? byte + 32 : byte))
+                let folded = lower && ASCII.Classification.isUppercase(byte)
+                text.unicodeScalars.append(Unicode.Scalar(folded ? byte | ASCII.Case.Conversion.offset : byte))
             }
         }
         return text

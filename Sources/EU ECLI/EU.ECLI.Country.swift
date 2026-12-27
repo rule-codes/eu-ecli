@@ -1,7 +1,6 @@
 import ASCII
 public import EU
 public import ISO_3166_1
-import ISO_3166_2
 
 extension EU.ECLI {
 
@@ -33,19 +32,14 @@ extension EU.ECLI.Country {
         if upper == "GR" {
             throw .notTheStyleGuideCode(upper, styleGuide: Self.greece)
         }
-        do throws(ISO.`3166`.`2`.Territory.Error) {
-            switch try ISO.`3166`.`2`.Territory(upper) {
-            case .country(let alpha2):
-                self = .country(alpha2)
-
-            case .exceptional(let exceptional):
-                self = .exceptional(exceptional)
-
-            case .subdivision:
+        do throws(ISO.`3166`.`1`.Alpha2.Error) {
+            self = .country(try ISO.`3166`.`1`.Alpha2(upper))
+        } catch {
+            do throws(ISO.`3166`.`1`.Exceptional.Error) {
+                self = .exceptional(try ISO.`3166`.`1`.Exceptional(upper))
+            } catch {
                 self = .organisation(EU.ECLI.Organisation(unchecked: upper))
             }
-        } catch {
-            self = .organisation(EU.ECLI.Organisation(unchecked: upper))
         }
     }
 
