@@ -72,10 +72,7 @@ extension EU.ECLI {
         text.append(scheme)
         for part in [country, court, date, number] {
             text.append(separator)
-            for byte in part.utf8 {
-                let folded = lower && ASCII.Classification.isUppercase(byte)
-                text.unicodeScalars.append(Unicode.Scalar(folded ? byte | ASCII.Case.Conversion.offset : byte))
-            }
+            text.append(lower ? ASCII.convert(part, to: .lower) : part)
         }
         return text
     }
